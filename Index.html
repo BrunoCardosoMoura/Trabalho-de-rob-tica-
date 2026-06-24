@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horta do Vovô</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    margin:20px;
+}
+
+.pagina{
+    display:none;
+}
+
+.pagina.ativa{
+    display:block;
+}
+
+a, button{
+    display:block;
+    margin:10px auto;
+    font-size:20px;
+    cursor:pointer;
+    text-decoration:none;
+}
+
+img{
+    width:300px;
+    max-width:90%;
+    margin:10px;
+}
+
+.voltar{
+    margin-top:20px;
+}
+</style>
+
+<script>
+function mostrarPagina(id){
+    let paginas = document.querySelectorAll(".pagina");
+
+    paginas.forEach(function(pagina){
+        pagina.classList.remove("ativa");
+    });
+
+    document.getElementById(id).classList.add("ativa");
+}
+</script>
+
+</head>
+<body>
+
+<!-- Página Inicial -->
+<div id="inicio" class="pagina ativa">
+    <h1>Horta do Vovô</h1>
+
+    <h2>Descrição:</h2>
+
+    <p>Produz alimentos orgânicos e cria animais de forma sustentável.</p>
+
+    <button onclick="mostrarPagina('opcoes')">Opções</button>
+</div>
+
+<!-- Opções -->
+<div id="opcoes" class="pagina">
+    <h1>Opções</h1>
+
+    <button onclick="mostrarPagina('hortas')">Nossas Hortas</button>
+
+    <button onclick="mostrarPagina('animais')">Nossos Animais</button>
+
+    <button onclick="mostrarPagina('loja')">Loja</button>
+
+    <button onclick="mostrarPagina('galeria')">Galeria</button>
+
+    <button onclick="mostrarPagina('agendamento')">Agendamento</button>
+
+    <button class="voltar" onclick="mostrarPagina('inicio')">Voltar</button>
+</div>
+
+<!-- Hortas -->
+<div id="hortas" class="pagina">
+    <h1>Nossas Hortas</h1>
+
+    <h2>Hortaliças e Vegetais</h2>
+
+    <ul style="display:inline-block; text-align:left;">
+        <li>Alface</li>
+        <li>Tomate</li>
+        <li>Couve</li>
+        <li>Cenoura</li>
+        <li>Repolho</li>
+    </ul>
+
+    <button class="voltar" onclick="mostrarPagina('opcoes')">Voltar</button>
+</div>
+
+<!-- Animais -->
+<div id="animais" class="pagina">
+    <h1>Nossos Animais</h1>
+
+    <img src="https://via.placeholder.com/300?text=Galinha" alt="Galinha">
+
+    <img src="https://via.placeholder.com/300?text=Vaca" alt="Vaca">
+
+    <button class="voltar" onclick="mostrarPagina('opcoes')">Voltar</button>
+</div>
+
+<!-- Loja -->
+<div id="loja" class="pagina">
+    <h1>Loja</h1>
+
+    <h3>Alface</h3>
+    <img src="https://via.placeholder.com/250?text=Alface">
+    <p>Preço: R$ 5,00</p>
+
+    <h3>Tomate</h3>
+    <img src="https://via.placeholder.com/250?text=Tomate">
+    <p>Preço: R$ 8,00</p>
+
+    <h3>Galinha Caipira</h3>
+    <img src="https://via.placeholder.com/250?text=Galinha">
+    <p>Preço: R$ 45,00</p>
+
+    <h3>Leite</h3>
+    <img src="https://via.placeholder.com/250?text=Leite">
+    <p>Preço: R$ 7,00</p>
+
+    <button class="voltar" onclick="mostrarPagina('opcoes')">Voltar</button>
+</div>
+
+<!-- Galeria -->
+<div id="galeria" class="pagina">
+    <h1>Galeria</h1>
+
+    <img src="https://via.placeholder.com/300?text=Horta">
+    <img src="https://via.placeholder.com/300?text=Galinha">
+    <img src="https://via.placeholder.com/300?text=Vaca">
+
+    <button class="voltar" onclick="mostrarPagina('opcoes')">Voltar</button>
+</div>
+
+<!-- Agendamento -->
+<div id="agendamento" class="pagina">
+    <h1>Faça seu agendamento</h1>
+
+    <form>
+        <p>Nome:</p>
+        <input type="text">
+
+        <p>Data:</p>
+        <input type="date">
+
+        <br><br>
+
+        <input type="submit" value="Agendar">
+    </form>
+
+    <button class="voltar" onclick="mostrarPagina('opcoes')">Voltar</button>
+</div>
+
+</body>
+</html>
